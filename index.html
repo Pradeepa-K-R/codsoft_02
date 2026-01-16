@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizMaster - Pink Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>QuizMaster 🌸</h1>
+            <button id="logoutBtn" class="hidden logout-btn">Logout</button>
+        </header>
+
+        <section id="authSection">
+            <div class="card">
+                <h2 id="authTitle">Login 🔐</h2>
+                <p id="authSubTitle">Welcome back!</p>
+                
+                <input type="text" id="username" placeholder="Enter Username">
+                <input type="password" id="password" placeholder="Enter Password">
+                
+                <button id="authBtn" onclick="handleAuth()">Login</button>
+                
+                <p style="margin-top: 15px; font-size: 0.9rem; color: #555;">
+                    <span id="toggleText">New here? </span>
+                    <b onclick="toggleAuthMode()" style="cursor: pointer; color: #ff6b81; text-decoration: underline;">
+                        <span id="toggleLink">Register Now</span>
+                    </b>
+                </p>
+            </div>
+        </section>
+
+        <section id="dashboardSection" class="hidden">
+            <h2>Hi, <span id="userDisplay" style="color: #ff6b81;">User</span>! 👋</h2>
+            <p>Ready to learn something new?</p>
+            
+            <div class="action-buttons">
+                <div class="card action-card" onclick="showCreateQuiz()">
+                    <div class="icon">✏️</div>
+                    <h3>Create Quiz</h3>
+                </div>
+                <div class="card action-card" onclick="showQuizList()">
+                    <div class="icon">📝</div>
+                    <h3>Take Quiz</h3>
+                </div>
+            </div>
+        </section>
+
+        <section id="createQuizSection" class="hidden">
+            <button class="back-btn" onclick="showDashboard()">← Back</button>
+            <h2>Create New Quiz</h2>
+            <input type="text" id="newQuizTitle" placeholder="Quiz Title (e.g. Java Basics)">
+            
+            <div id="questionsContainer"></div>
+
+            <button class="secondary-btn" onclick="addQuestionInput()">+ Add Another Question</button>
+            <button onclick="saveQuiz()">💾 Save Quiz</button>
+        </section>
+
+        <section id="quizListSection" class="hidden">
+            <button class="back-btn" onclick="showDashboard()">← Back</button>
+            <h2>Available Quizzes</h2>
+            <div id="availableQuizzesList"></div>
+        </section>
+
+        <section id="takeQuizSection" class="hidden">
+            <button class="back-btn" onclick="showQuizList()">Cancel</button>
+            <h2 id="solvingQuizTitle">Quiz Title</h2>
+
+            <div id="timerBox" style="font-weight: bold; color: #ff6b81; margin-bottom: 15px; font-size: 1.1rem;">
+                ⏳ Time Left: <span id="timeCount" style="color: #d63031;">15</span>s
+            </div>
+            
+            <div id="quizDisplayArea"></div>
+
+            <div style="display: flex; justify-content: center; gap: 20px; margin-top: 30px;">
+                <button id="prevBtn" onclick="prevQuestion()" style="width: 150px; display: none;">← Previous</button>
+                <button id="nextBtn" onclick="nextQuestion()" style="width: 150px;">Next →</button>
+                <button id="submitBtn" onclick="submitQuiz()" style="width: 150px; display: none; background: #2ecc71;">Submit ✅</button>
+            </div>
+        </section>
+
+        <section id="resultSection" class="hidden">
+            <div class="card">
+                <h2>Quiz Completed! 🎉</h2>
+                <h1 id="scoreDisplay">0/0</h1>
+                
+                <div id="reviewContainer" class="review-box"></div>
+                
+                <button onclick="showDashboard()" style="margin-top: 20px;">Back to Home</button>
+            </div>
+        </section>
+
+    </div>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+/* --- FULL LIGHT PINK THEME --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root {
+    --pink-dark: #ff6b81;   
+    --pink-light: #ffb6c1;  
+    --pink-bg: #fff0f5;     
+    --green-correct: #2ecc71;
+    --red-wrong: #ff6b81;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+body {
+    background: radial-gradient(circle, #ffb6c1 10%,  #b57add 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: #444; 
+}
+
+.container {
+    width: 100%;
+    max-width: 550px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 10px 40px rgba(255, 107, 129, 0.2); 
+    text-align: center;
+    border: 3px solid #fff;
+    max-height: 90vh; 
+    overflow-y: auto; 
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #ffe4e1;
+}
+
+header h1 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--pink-dark);
+}
+
+.hidden { display: none !important; }
+
+.card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(255, 182, 193, 0.2);
+    margin-bottom: 20px;
+    border: 1px solid #ffe4e1;
+}
+
+input, select {
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    background: #fff0f5; 
+    border: 2px solid #ffc0cb; 
+    border-radius: 12px;
+    outline: none;
+    font-size: 1rem;
+    transition: 0.3s;
+    color: #555;
+}
+
+input:focus { 
+    border-color: var(--pink-dark); 
+    background: #fff; 
+    box-shadow: 0 0 0 4px rgba(255, 107, 129, 0.1);
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    background: var(--pink-dark); 
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 15px;
+}
+
+button:hover { 
+    background: #ff4757; 
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 71, 87, 0.3);
+}
+
+.secondary-btn { 
+    background: #fff; 
+    border: 2px solid var(--pink-light);
+    color: var(--pink-dark); 
+}
+.secondary-btn:hover { background: var(--pink-bg); }
+
+.back-btn {
+    width: auto;
+    background: transparent;
+    color: #777;
+    padding: 5px 10px;
+    margin-bottom: 10px;
+}
+.back-btn:hover { color: var(--pink-dark); background: #fff0f5; border-radius: 8px; }
+
+.logout-btn {
+    background: #fff;
+    border: 1px solid var(--pink-dark);
+    color: var(--pink-dark);
+    width: auto;
+    padding: 8px 18px;
+    font-size: 0.85rem;
+}
+.logout-btn:hover { background: var(--pink-dark); color: white; }
+
+.action-buttons { display: flex; gap: 15px; margin-top: 20px; }
+.action-card { 
+    cursor: pointer; 
+    flex: 1; 
+    background: #fff; 
+    transition: 0.3s; 
+    border: 1px solid #ffe4e1;
+}
+.action-card:hover { 
+    transform: translateY(-5px); 
+    border-color: var(--pink-dark);
+    box-shadow: 0 8px 20px rgba(255, 107, 129, 0.15);
+}
+.action-card .icon { font-size: 2.5rem; margin-bottom: 10px; }
+
+.question-block {
+    background: #fff0f5; 
+    padding: 18px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    text-align: left;
+    border-left: 5px solid var(--pink-dark);
+}
+
+/* --- OPTION LABEL (RADIO BUTTON FIX) --- */
+.option-label {
+    display: flex;              /* Flex allows side-by-side alignment */
+    align-items: center;        /* Centers radio button vertically */
+    justify-content: flex-start; /* Aligns content to the LEFT */
+    gap: 12px;                  /* Adds space between radio & text */
+    padding: 12px;
+    background: #fff;
+    margin-top: 8px;
+    border-radius: 8px;
+    border: 1px solid #ffc0cb;
+    cursor: pointer;
+    transition: 0.2s;
+    text-align: left;           /* Forces text to align left */
+}
+
+/* Make Radio Button Slightly Bigger */
+.option-label input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    margin: 0; 
+    accent-color: var(--pink-dark); /* Makes the dot Pink */
+}
+
+.option-label:hover { 
+    background: var(--pink-light); 
+    color: #fff; 
+    border-color: var(--pink-light); 
+}
+
+#scoreDisplay {
+    font-size: 2rem; 
+    font-weight: 800;
+    color: var(--pink-dark);
+    margin: 20px 0;
+}
+
+.review-box {
+    text-align: left;
+    margin-top: 20px;
+    max-height: 250px;
+    overflow-y: auto;
+    padding: 10px;
+    background: #fff;
+    border: 1px solid #ffe4e1;
+    border-radius: 10px;
+}
+
+.review-box::-webkit-scrollbar { width: 8px; }
+.review-box::-webkit-scrollbar-thumb { background: var(--pink-light); border-radius: 4px; }
+
+.review-item {
+    background: #fff0f5;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    border-left: 5px solid #ccc;
+}
+
+.review-item.correct { border-left-color: var(--green-correct); background: #e8f8f5; }
+.review-item.wrong { border-left-color: var(--red-wrong); background: #fff5f5; }
+
+.review-question { font-weight: bold; color: #555; margin-bottom: 5px; }
+.review-text { font-size: 0.9rem; margin: 3px 0; }
+.text-green { color: #27ae60; font-weight: bold; }
+.text-red { color: #c0392b; font-weight: bold; }
