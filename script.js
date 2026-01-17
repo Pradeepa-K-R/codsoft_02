@@ -3,7 +3,7 @@
 let currentUser = localStorage.getItem('currentUser') || null; 
 let quizzes = []; // Data will come from Server
 let isLoginMode = true; 
-const BACKEND_URL = "http://localhost:5000";
+const BACKEND_URL = "";
 
 // ON PAGE LOAD
 document.addEventListener('DOMContentLoaded', function() {

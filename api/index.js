@@ -8,23 +8,19 @@ app.use(express.json());
 app.use(cors());
 
 // --- DATABASE CONNECTION ---
-// Unga link ah inga podunga
 const DB_LINK = "mongodb+srv://pradeepakr2006_db_user:pradeeProject2025@cluster0.pmwfvux.mongodb.net/quizApp?retryWrites=true&w=majority&appName=Cluster0";
 
 mongoose.connect(DB_LINK)
     .then(() => console.log("✅ Database Connected! 🚀"))
     .catch(err => console.error("❌ Connection Error:", err));
 
-// --- SCHEMAS (Tables) ---
-
-// 1. User Schema
+// --- SCHEMAS ---
 const UserSchema = new mongoose.Schema({
     name: { type: String, required: true, unique: true },
     pass: { type: String, required: true }
 });
 const User = mongoose.model('User', UserSchema);
 
-// 2. Quiz Schema (NEW!)
 const QuizSchema = new mongoose.Schema({
     title: String,
     creator: String,
@@ -36,9 +32,12 @@ const QuizSchema = new mongoose.Schema({
 });
 const Quiz = mongoose.model('Quiz', QuizSchema);
 
-// --- ROUTES (API) ---
+// --- ROUTES ---
 
-// Register
+app.get('/', (req, res) => {
+    res.send("Backend is Working on Vercel! 🚀");
+});
+
 app.post('/register', async (req, res) => {
     const { name, pass } = req.body;
     try {
@@ -50,7 +49,6 @@ app.post('/register', async (req, res) => {
     }
 });
 
-// Login
 app.post('/login', async (req, res) => {
     const { name, pass } = req.body;
     try {
@@ -65,9 +63,6 @@ app.post('/login', async (req, res) => {
     }
 });
 
-// --- QUIZ ROUTES (NEW!) ---
-
-// 1. Save Quiz
 app.post('/quizzes', async (req, res) => {
     try {
         const newQuiz = new Quiz(req.body);
@@ -78,17 +73,15 @@ app.post('/quizzes', async (req, res) => {
     }
 });
 
-// 2. Get All Quizzes
 app.get('/quizzes', async (req, res) => {
     try {
-        const quizzes = await Quiz.find(); // DB la irunthu edukurom
+        const quizzes = await Quiz.find();
         res.json(quizzes);
     } catch (err) {
         res.status(500).json({ message: "Error Fetching Quizzes" });
     }
 });
 
-// 3. Delete Quiz
 app.delete('/quizzes/:id', async (req, res) => {
     try {
         await Quiz.findByIdAndDelete(req.params.id);
@@ -98,7 +91,5 @@ app.delete('/quizzes/:id', async (req, res) => {
     }
 });
 
-// Start Server
-app.listen(5000, () => {
-    console.log("🔥 Server running on port 5000");
-});
+// --- MUKKIYAMANA MAATRAM (FOR VERCEL) ---
+module.exports = app;

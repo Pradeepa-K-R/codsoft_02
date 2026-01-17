@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "rewrites": [
+    { "source": "/login", "destination": "/api/index.js" },
+    { "source": "/register", "destination": "/api/index.js" },
+    { "source": "/quizzes", "destination": "/api/index.js" },
+    { "source": "/quizzes/:id", "destination": "/api/index.js" }
+  ]
+}
