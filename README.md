@@ -1,5 +1,12 @@
 # QuizMaster
 
+## Live website
+
+[Open the deployed website](https://codsoft-02-iota.vercel.app)
+
+Frontend homepage is live. The database-backed API is currently unavailable (HTTP 503). The server supports both `MONGODB_URI` and the existing `MONGO_URI` environment key.
+
+
 Quiz creation and practice app using HTML, CSS, JavaScript, Express and MongoDB.
 
 ## Setup
