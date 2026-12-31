@@ -35,6 +35,16 @@ app.use(async (req, res, next) => {
     next();
 });
 
+app.get('/health', async (req, res) => {
+    res.set('Cache-Control', 'no-store');
+    try {
+        await mongoose.connection.db.admin().ping();
+        return res.status(200).json({ status: 'ok', database: 'connected' });
+    } catch {
+        return res.status(503).json({ status: 'unavailable', database: 'unavailable' });
+    }
+});
+
 // --- SCHEMAS ---
 const UserSchema = new mongoose.Schema({
     name: { type: String, required: true, unique: true },
