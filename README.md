@@ -4,7 +4,7 @@
 
 [Open the deployed website](https://codsoft-02-iota.vercel.app)
 
-Frontend homepage is live. The database-backed API is currently unavailable (HTTP 503). The server supports both `MONGODB_URI` and the existing `MONGO_URI` environment key.
+Frontend homepage is live. Database connectivity was verified on December 31, 2026 (HTTP 200). [Check backend readiness](https://codsoft-02-iota.vercel.app/health).
 
 
 Quiz creation and practice app using HTML, CSS, JavaScript, Express and MongoDB.
@@ -15,4 +15,4 @@ Configure `MONGODB_URI` as a hosting environment variable. Vercel routes are con
 
 ## Deployment status
 
-The source has been updated. Full hosting and runtime verification are pending.
+The Vercel deployment and database readiness probe are verified. Full end-to-end workflows have not been tested; previously exposed credentials still need rotation. Use synthetic demo data only.
