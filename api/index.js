@@ -8,11 +8,13 @@ app.use(express.json());
 app.use(cors());
 
 // --- DATABASE CONNECTION ---
-const DB_LINK = "mongodb+srv://pradeepakr2006_db_user:pradeeProject2025@cluster0.pmwfvux.mongodb.net/quizApp?retryWrites=true&w=majority&appName=Cluster0";
-
-mongoose.connect(DB_LINK)
-    .then(() => console.log("✅ Database Connected! 🚀"))
-    .catch(err => console.error("❌ Connection Error:", err));
+const DB_LINK = process.env.MONGODB_URI;
+const dbReady = DB_LINK ? mongoose.connect(DB_LINK, {serverSelectionTimeoutMS: 8000}).then(() => true).catch(() => false) : Promise.resolve(false);
+app.use(async (req, res, next) => {
+    if (req.path === '/') return next();
+    if (!await dbReady || mongoose.connection.readyState !== 1) return res.status(503).json({message: "Database unavailable. Configure MONGODB_URI and check connectivity."});
+    next();
+});
 
 // --- SCHEMAS ---
 const UserSchema = new mongoose.Schema({
