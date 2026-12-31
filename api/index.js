@@ -8,11 +8,30 @@ app.use(express.json());
 app.use(cors());
 
 // --- DATABASE CONNECTION ---
-const DB_LINK = process.env.MONGODB_URI;
-const dbReady = DB_LINK ? mongoose.connect(DB_LINK, {serverSelectionTimeoutMS: 8000}).then(() => true).catch(() => false) : Promise.resolve(false);
+const DB_LINK = process.env.MONGODB_URI || process.env.MONGO_URI;
+let connectionPromise;
+async function ensureDatabase() {
+    if (!DB_LINK) return false;
+    if (mongoose.connection.readyState === 1) return true;
+    if (!connectionPromise) {
+        connectionPromise = mongoose.connect(DB_LINK, { serverSelectionTimeoutMS: 8000 })
+            .then(() => true)
+            .catch(error => {
+                const category = error?.code === 18 || error?.codeName === 'AuthenticationFailed'
+                    ? 'authentication failed'
+                    : error?.name === 'MongooseServerSelectionError'
+                        ? 'server selection timed out'
+                        : 'connection failed';
+                console.warn('MongoDB unavailable: ' + category);
+                return false;
+            })
+            .finally(() => { connectionPromise = undefined; });
+    }
+    return connectionPromise;
+}
 app.use(async (req, res, next) => {
     if (req.path === '/') return next();
-    if (!await dbReady || mongoose.connection.readyState !== 1) return res.status(503).json({message: "Database unavailable. Configure MONGODB_URI and check connectivity."});
+    if (!await ensureDatabase() || mongoose.connection.readyState !== 1) return res.status(503).json({message: "Database unavailable. Configure MONGODB_URI and check connectivity."});
     next();
 });
 
